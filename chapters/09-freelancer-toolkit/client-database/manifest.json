@@ -1,0 +1,26 @@
+{
+  "manifest_version": "0.4",
+  "name": "client-database",
+  "display_name": "Customer Database",
+  "version": "1.0.0",
+  "description": "Ask questions about your customer database",
+  "author": { "name": "Your Company" },
+  "server": {
+    "type": "uv",
+    "entry_point": "server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "--directory", "${__dirname}", "server.py"],
+      "env": { "DATABASE_URL": "${user_config.database_url}" }
+    }
+  },
+  "user_config": {
+    "database_url": {
+      "type": "string",
+      "title": "Database address",
+      "description": "Starts with postgresql://",
+      "required": true,
+      "sensitive": true
+    }
+  }
+}

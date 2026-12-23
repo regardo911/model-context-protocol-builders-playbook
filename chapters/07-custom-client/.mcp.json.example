@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "workspace-server": {
+      "type": "stdio",
+      "command": "/Users/you/mcp-projects/production-server/.venv/bin/python",
+      "args": ["/Users/you/mcp-projects/production-server/server.py"],
+      "env": {
+        "DATABASE_URL": "postgresql://localhost/mydb"
+      },
+      "tools": ["*"]
+    }
+  }
+}

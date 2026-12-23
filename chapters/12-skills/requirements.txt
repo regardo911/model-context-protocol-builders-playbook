@@ -1,0 +1,2 @@
+mcp[skills]==2.4.0
+asyncpg==0.32.0

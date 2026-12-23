@@ -1,0 +1,39 @@
+name: ci
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: devpass
+          POSTGRES_DB: mydb
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 12
+    env:
+      DATABASE_URL: postgresql://postgres:devpass@localhost:5432/mydb
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt ruff==0.17.8
+      # E741 and F841: two spots in the code as the book prints it
+      - run: ruff check --select E4,E7,E9,F --ignore E741,F841 .
+      - run: python -m pytest tests -v
+      # chapter 11's integration test wants at least one table
+      - run: psql "$DATABASE_URL" -f chapters/08-pipeline/customers.sql
+      - name: Chapter 11's own tests
+        run: python -m pytest -v
+        working-directory: chapters/11-secure-and-test
+      - name: the connector template's tests
+        run: python -m pytest -v
+        working-directory: templates/my-connector

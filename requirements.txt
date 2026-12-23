@@ -1,0 +1,8 @@
+# one environment for every folder in this repo
+mcp[cli,skills]==2.4.0
+asyncpg==0.32.0
+aiosqlite==0.22.1
+python-dotenv==1.2.4
+anthropic==2.25.0
+openai==3.75.0
+pytest==9.2.0
